@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fátima — Agente de IA para Açaíterias</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --roxo: #8e44ad;
+        --roxo-escuro: #5e3370;
+        --roxo-claro: #d6b3f2;
+        --branco: #ffffff;
+        --cinza: #faf7fd;
+        --transicao: all 0.4s ease;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: var(--branco);
+        color: #222;
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+
+      /* HEADER */
+      header {
+        position: relative;
+        background: linear-gradient(
+            135deg,
+            rgba(94, 51, 112, 0.8),
+            rgba(142, 68, 173, 0.8)
+          ),
+          url("https://images.unsplash.com/photo-1604908177228-bb2e90f68c1b?auto=format&fit=crop&w=1400&q=80")
+            center/cover no-repeat;
+        color: var(--branco);
+        text-align: center;
+        padding: 120px 20px;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+        animation: fadeDown 1.2s ease-out;
+      }
+
+      header h1 {
+        font-size: 3em;
+        font-weight: 800;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+        animation: float 3s ease-in-out infinite;
+      }
+
+      header p {
+        font-size: 1.2em;
+        opacity: 0.95;
+        max-width: 700px;
+        margin: 0 auto;
+        animation: fadeIn 1.8s ease-in-out;
+      }
+
+      /* NAV */
+      nav {
+        background: var(--roxo-escuro);
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      nav a {
+        color: var(--branco);
+        text-decoration: none;
+        display: inline-block;
+        padding: 14px 22px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        transition: var(--transicao);
+      }
+
+      nav a:hover {
+        background: var(--roxo);
+        box-shadow: 0 0 12px rgba(142, 68, 173, 0.4);
+      }
+
+      /* SEÇÕES */
+      section {
+        padding: 90px 10%;
+        text-align: center;
+        position: relative;
+        background: var(--roxo-claro);
+        color: var(--roxo-escuro);
+        transition: var(--transicao);
+      }
+
+      section h2 {
+        font-size: 2.3em;
+        color: var(--roxo-escuro);
+        margin-bottom: 20px;
+        font-weight: 700;
+        animation: fadeInUp 0.8s ease;
+      }
+
+      section p {
+        font-size: 1.1em;
+        max-width: 700px;
+        margin: 0 auto 40px;
+        opacity: 0.9;
+        animation: fadeoIn 1.2s ease;
+      }
+
+      /* CARDS */
+      .cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+        animation: fadeInUp 1.3s ease;
+      }
+
+      .card {
+        background: var(--branco);
+        border-radius: 18px;
+        box-shadow: 0 10px 25px rgba(142, 68, 173, 0.15);
+        padding: 30px;
+        width: 280px;
+        transition: var(--transicao);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: -60%;
+        left: -60%;
+        width: 220%;
+        height: 220%;
+        background: radial-gradient(
+          circle,
+          rgba(142, 68, 173, 0.1) 0%,
+          transparent 70%
+        );
+        transition: 0.6s ease;
+        transform: scale(0);
+      }
+
+      .card:hover::before {
+        transform: scale(1);
+      }
+
+      .card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(142, 68, 173, 0.25);
+      }
+
+      .card i {
+        font-size: 2.8em;
+        color: var(--roxo);
+        margin-bottom: 15px;
+        animation: pulse 2s infinite ease-in-out;
+      }
+
+      .card h3 {
+        font-size: 1.3em;
+        color: var(--roxo-escuro);
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      .card p {
+        font-size: 0.95em;
+        opacity: 0.85;
+      }
+
+      /* SEÇÃO EM BREVE */
+      #em-breve {
+        background: linear-gradient(135deg, var(--roxo), var(--roxo-escuro));
+        color: var(--branco);
+        padding: 120px 10%;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      #em-breve::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -50%;
+        width: 200%;
+        height: 100%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.15) 0%,
+          transparent 70%
+        );
+        animation: floatLight 6s infinite linear;
+      }
+
+      #em-breve h2 {
+        color: var(--branco);
+        font-size: 2.5em;
+        margin-bottom: 20px;
+        animation: fadeInUp 1.2s ease;
+      }
+
+      #em-breve p {
+        font-size: 1.2em;
+        max-width: 700px;
+        margin: 0 auto 40px;
+        opacity: 0.95;
+        animation: fadeIn 1.6s ease;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--roxo-escuro);
+        color: var(--branco);
+        text-align: center;
+        padding: 25px;
+        font-size: 0.9em;
+        letter-spacing: 0.5px;
+      }
+
+      /* ANIMAÇÕES */
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeDown {
+        0% {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes floatLight {
+        0% {
+          transform: translateX(-50%);
+        }
+        100% {
+          transform: translateX(50%);
+        }
+      }
+
+      /* RESPONSIVIDADE */
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2.2em;
+        }
+        section {
+          padding: 70px 7%;
+        }
+        .card {
+          width: 90%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Fátima</h1>
+      <p>
+        Uma assistente virtual inteligente que transforma o atendimento da sua
+        açaíteria com simpatia, rapidez e sabor de inovação.
+      </p>
+    </header>
+
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#funcoes">Funções</a>
+      <a href="#em-breve">Em Breve</a>
+    </nav>
+
+    <section id="sobre">
+      <h2>Quem é Fátima?</h2>
+      <p>
+        <strong>Fátima</strong> é uma agente de IA criada especialmente para
+        açaíterias. Ela entende seus clientes, sugere combinações deliciosas e
+        cria uma experiência personalizada em cada conversa.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <i class="fas fa-brain"></i>
+          <h3>Inteligência Especializada</h3>
+          <p>
+            Fátima entende os termos e sabores do universo do açaí de “copo com
+            granola” a “turbinar com whey”.
+          </p>
+        </div>
+        <div class="card">
+          <i class="fas fa-comments"></i>
+          <h3>Atendimento Natural</h3>
+          <p>
+            Fala de forma leve, simpática e autêntica, como um atendente de
+            verdade da sua loja.
+          </p>
+        </div>
+        <div class="card">
+          <i class="fas fa-rocket"></i>
+          <h3>Conectada ao WhatsApp</h3>
+          <p>
+            Em breve, Fátima atenderá direto no <strong>WhatsApp</strong>,
+            tornando seus pedidos mais rápidos e práticos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="funcoes">
+      <h2>O que a Fátima faz</h2>
+      <p>
+        Criada para facilitar seu atendimento e encantar seus clientes —
+        deixando você livre para focar no sabor.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <i class="fas fa-basket-shopping"></i>
+          <h3>Recebe Pedidos</h3>
+          <p>
+            Logo, Fátima poderá registrar e confirmar pedidos diretamente pelo
+            WhatsApp.
+          </p>
+        </div>
+        <div class="card">
+          <i class="fas fa-lightbulb"></i>
+          <h3>Recomenda Sabores</h3>
+          <p>
+            Sugere combinações ideais com base nas preferências do cliente, com
+            inteligência e criatividade.
+          </p>
+        </div>
+        <div class="card">
+          <i class="fas fa-user-tie"></i>
+          <h3>Personalidade Única</h3>
+          <p>
+            Você escolhe o tom, o estilo e até a forma de falar da sua agente
+            virtual.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="em-breve">
+      <h2>Em breve você vai poder falar com a Fátima!</h2>
+      <p>
+        Nossa agente está quase pronta para conversar com você direto no
+        <strong>WhatsApp</strong>. Prepare-se para conhecer uma forma nova,
+        divertida e inteligente de atender seus clientes de açaí!
+      </p>
+    </section>
+  </body>
+</html>
